@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#6c2bd9">
-<title>Chupa Rustam</title>
-<meta name="description" content="Pass-the-phone imposter word game with Indian word lists.">
+<title>Impostor · Desi Edition</title>
+<meta name="description" content="Pass-the-phone impostor word game with Indian word lists.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Chupa Rustam">
+<meta name="apple-mobile-web-app-title" content="Impostor">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@ h2{margin:0;font-family:"Lilita One",system-ui;font-weight:400;font-size:2.1rem;
 .logo .spy{font-size:2.6rem;display:inline-block;animation:bob 2.4s ease-in-out infinite}
 .logo .l1,.logo .l2{display:block;font-family:"Lilita One",system-ui;line-height:.92;color:#fff;-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--ink)}
 .logo .l1{font-size:3.3rem;transform:rotate(-3deg)}
-.logo .l2{font-size:3.8rem;color:var(--yellow);transform:rotate(2deg)}
+.logo .l2{font-size:clamp(2.6rem,15vw,4.2rem);color:var(--yellow);transform:rotate(2deg)}
 .logo .sticker{position:absolute;right:2%;top:10px;background:var(--pink);color:#fff;border:var(--b);border-radius:12px;padding:0 10px;font-weight:800;font-size:.85rem;transform:rotate(10deg);box-shadow:0 3px 0 var(--ink)}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
 
@@ -177,9 +177,9 @@ dialog .row2{margin-top:14px}
 <section id="setup">
   <div class="logo">
     <span class="spy">🕵️</span>
-    <span class="l1">CHUPA</span>
-    <span class="l2">RUSTAM</span>
-    <span class="sticker">imposter game</span>
+
+    <span class="l2">IMPOSTOR</span>
+    <span class="sticker">desi edition</span>
   </div>
   <p class="lead">One phone. One secret word. One faker among you.</p>
   <div class="chunk panel">
@@ -187,10 +187,10 @@ dialog .row2{margin-top:14px}
     <div class="chips" id="chips"></div>
   </div>
   <div class="tiles">
-    <div class="tile"><span class="ti">😈</span><span class="tl">Imposters</span>
-      <div class="stepper"><button id="impMinus" aria-label="Fewer imposters">−</button><span class="tv" id="vImp"></span><button id="impPlus" aria-label="More imposters">+</button></div></div>
+    <div class="tile"><span class="ti">😈</span><span class="tl">Impostors</span>
+      <div class="stepper"><button id="impMinus" aria-label="Fewer impostors">−</button><span class="tv" id="vImp"></span><button id="impPlus" aria-label="More impostors">+</button></div></div>
     <button class="tile" id="tTime"><span class="ti">⏱️</span><span class="tl">Timer</span><span class="tv" id="vTime"></span></button>
-    <button class="tile" id="tHint"><span class="ti">🔎</span><span class="tl">Imposter hint</span><span class="tv" id="vHint"></span></button>
+    <button class="tile" id="tHint"><span class="ti">🔎</span><span class="tl">Impostor hint</span><span class="tv" id="vHint"></span></button>
     <button class="tile" id="tCats"><span class="ti">🗂️</span><span class="tl">Categories</span><span class="tv" id="vCats"></span></button>
   </div>
   <p class="note" id="startNote" hidden></p>
@@ -223,7 +223,7 @@ dialog .row2{margin-top:14px}
 
 <section id="vote" hidden>
   <div class="top"><span class="tag">🗳️ Voting</span><button class="x" data-quit aria-label="Quit game">✕</button></div>
-  <h2>Who's the imposter?</h2>
+  <h2>Who's the impostor?</h2>
   <p class="lead">Argue it out, then tap the player the group picks.</p>
   <div class="chunk votes" id="votes"></div>
   <div class="spacer"></div>
@@ -232,7 +232,7 @@ dialog .row2{margin-top:14px}
 
 <section id="drum" class="drum" hidden>
   <div class="big">🥁</div>
-  <h2>And the imposter is…</h2>
+  <h2>And the impostor is…</h2>
 </section>
 
 <section id="result" hidden>
@@ -246,8 +246,8 @@ dialog .row2{margin-top:14px}
     <small id="resCat"></small>
   </div>
   <div class="steal" id="steal" hidden>
-    <span>Last chance! Imposter, guess the word out loud.</span>
-    <button class="btn ghost" id="stealBtn">They got it 😱 Imposter wins</button>
+    <span>Last chance! Impostor, guess the word out loud.</span>
+    <button class="btn ghost" id="stealBtn">They got it 😱 Impostor wins</button>
   </div>
   <div class="chunk board"><h3>Scoreboard <button id="resetScores">reset</button></h3><ol id="board"></ol></div>
   <div class="row2"><button class="btn ghost" id="toSetup">Menu</button><button class="btn" id="again">Next round</button></div>
@@ -274,11 +274,11 @@ dialog .row2{margin-top:14px}
 <dialog id="dHow">
   <h3>How to play</h3>
   <ol class="howto">
-    <li><span class="n">1</span><span>Everyone gets the same secret word, except the imposter.</span></li>
+    <li><span class="n">1</span><span>Everyone gets the same secret word, except the impostor.</span></li>
     <li><span class="n">2</span><span>Pass the phone. Tap the card, peek, tap to hide, pass it on.</span></li>
     <li><span class="n">3</span><span>Go around in order and say <b>one word</b> related to the secret word.</span></li>
-    <li><span class="n">4</span><span>Vote. Catch the imposter and every crew member gets +1. Pick wrong and the imposter gets +2.</span></li>
-    <li><span class="n">5</span><span>A caught imposter can still steal the win by guessing the word.</span></li>
+    <li><span class="n">4</span><span>Vote. Catch the impostor and every crew member gets +1. Pick wrong and the impostor gets +2.</span></li>
+    <li><span class="n">5</span><span>A caught impostor can still steal the win by guessing the word.</span></li>
   </ol>
   <button class="btn" id="doneHow" style="margin-top:14px">Got it!</button>
 </dialog>
@@ -301,7 +301,7 @@ const CATS = {
 };
 const CUSTOM = "✍️ Your words";
 function parseCustom(s){ return [...new Set(String(s||"").split(/[,\n]/).map(w=>w.trim()).filter(Boolean))]; }
-function maxImposters(n){ return Math.max(1, Math.floor((n-1)/2)); }
+function maxImpostors(n){ return Math.max(1, Math.floor((n-1)/2)); }
 function buildPool(cats, custom){
   const pool = cats.filter(c=>CATS[c]).flatMap(c=>CATS[c].map(word=>({cat:c, word})));
   const cw = parseCustom(custom);
@@ -309,17 +309,17 @@ function buildPool(cats, custom){
   return pool;
 }
 function shuffle(a, rng=Math.random){ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-// Picks a word (avoiding recent ones), the imposters, and a random first speaker.
+// Picks a word (avoiding recent ones), the impostors, and a random first speaker.
 function deal(nPlayers, impCount, pool, recent=[], rng=Math.random){
   const fresh = pool.filter(p=>!recent.includes(p.word));
   const from = fresh.length ? fresh : pool;
   const pick = from[Math.floor(rng()*from.length)];
-  const k = Math.min(impCount, maxImposters(nPlayers));
-  const imposters = shuffle([...Array(nPlayers).keys()], rng).slice(0, k);
-  return { cat: pick.cat, word: pick.word, imposters, starter: Math.floor(rng()*nPlayers) };
+  const k = Math.min(impCount, maxImpostors(nPlayers));
+  const impostors = shuffle([...Array(nPlayers).keys()], rng).slice(0, k);
+  return { cat: pick.cat, word: pick.word, impostors, starter: Math.floor(rng()*nPlayers) };
 }
-// Crew wins: every non-imposter +1. Imposters win: each imposter +2.
-function points(n, imposters, crewWins){ return Array.from({length:n}, (_,i) => imposters.includes(i) ? (crewWins?0:2) : (crewWins?1:0)); }
+// Crew wins: every non-impostor +1. Impostors win: each impostor +2.
+function points(n, impostors, crewWins){ return Array.from({length:n}, (_,i) => impostors.includes(i) ? (crewWins?0:2) : (crewWins?1:0)); }
 function turnOrder(n, start){ return Array.from({length:n}, (_,i) => (start+i) % n); }
 /*/logic*/
 
@@ -344,7 +344,7 @@ function show(id){ document.querySelectorAll("main > section").forEach(s => s.hi
 // ---------- setup
 function renderSetup(){
   const n = S.players.length;
-  S.imp = Math.min(Math.max(1, S.imp), maxImposters(n));
+  S.imp = Math.min(Math.max(1, S.imp), maxImpostors(n));
   const chips = $("#chips"); chips.replaceChildren();
   S.players.forEach((name, i) => {
     const b = el("button", "chip"); b.style.animationDelay = i * 30 + "ms";
@@ -358,7 +358,7 @@ function renderSetup(){
   $("#pCount").textContent = `${n} playing`;
   $("#vImp").textContent = S.imp;
   $("#impMinus").disabled = S.imp <= 1;
-  $("#impPlus").disabled = S.imp >= maxImposters(n);
+  $("#impPlus").disabled = S.imp >= maxImpostors(n);
   $("#vTime").textContent = S.mins ? `${S.mins} min` : "Off";
   $("#tTime").classList.toggle("on", !!S.mins);
   $("#vHint").textContent = S.hints ? "On" : "Off";
@@ -445,9 +445,9 @@ function showPass(){
   $("#next").hidden = true;
 }
 function fillBack(){
-  const b = $("#back"), imp = G.imposters.includes(idx);
+  const b = $("#back"), imp = G.impostors.includes(idx);
   b.className = "face back" + (imp ? " imp" : ""); b.replaceChildren();
-  if (imp) b.append(el("span", "big", "😈"), el("span", "word", "YOU'RE THE IMPOSTER"),
+  if (imp) b.append(el("span", "big", "😈"), el("span", "word", "YOU'RE THE IMPOSTOR"),
     S.hints ? el("span", "hintbox", `Hint: ${G.cat}`) : el("span", "sub", "No hint. Blend in!"));
   else b.append(el("span", "cat", G.cat), el("span", "word", G.word), el("span", "sub", "Don't say it out loud!"));
   b.append(el("span", "sub", "Tap to hide"));
@@ -496,15 +496,15 @@ $("#stop").onclick = toVote;
 $("#lock").onclick = () => { show("drum"); buzz([40, 60, 40, 60, 40]); drumT = setTimeout(showResult, 1800); };
 
 function showResult(){
-  const crew = G.imposters.includes(voted);
-  $("#impLbl").textContent = G.imposters.length > 1 ? "The imposters were" : "The imposter was";
-  $("#imps").replaceChildren(...G.imposters.map(i => { const d = el("div"); d.append(avatar(i), el("span", null, S.players[i])); return d; }));
+  const crew = G.impostors.includes(voted);
+  $("#impLbl").textContent = G.impostors.length > 1 ? "The impostors were" : "The impostor was";
+  $("#imps").replaceChildren(...G.impostors.map(i => { const d = el("div"); d.append(avatar(i), el("span", null, S.players[i])); return d; }));
   $("#resWord").textContent = G.word;
   $("#resCat").textContent = G.cat;
   $("#steal").hidden = !crew;
   applyResult(crew,
-    crew ? `${S.players[voted]} was the imposter. Crew wins!`
-         : `${S.players[voted]} was innocent. Imposter${G.imposters.length > 1 ? "s win" : " wins"}!`);
+    crew ? `${S.players[voted]} was the impostor. Crew wins!`
+         : `${S.players[voted]} was innocent. Impostor${G.impostors.length > 1 ? "s win" : " wins"}!`);
   show("result");
   if (crew) confetti(); else buzz([80, 60, 80]);
 }
@@ -514,14 +514,14 @@ function applyResult(crew, verdict){
   b.textContent = crew ? "CAUGHT! 🎉" : "ESCAPED! 😈";
   b.style.animation = "none"; b.offsetWidth; b.style.animation = "";
   $("#verdict").textContent = verdict;
-  G.delta = points(S.players.length, G.imposters, crew);
+  G.delta = points(S.players.length, G.impostors, crew);
   G.delta.forEach((d, i) => { const n = S.players[i]; S.scores[n] = (S.scores[n] || 0) + d; });
   save(); renderBoard();
 }
 $("#stealBtn").onclick = () => {
   G.delta.forEach((d, i) => { S.scores[S.players[i]] -= d; });
   $("#steal").hidden = true;
-  applyResult(false, "Caught, but they guessed the word. Imposter steals the win!");
+  applyResult(false, "Caught, but they guessed the word. Impostor steals the win!");
 };
 function renderBoard(){
   const rows = S.players.map((n, i) => ({ n, i, p: S.scores[n] || 0, d: G?.delta?.[i] || 0 })).sort((a, b) => b.p - a.p);
